@@ -36,7 +36,7 @@ function ControlStation.destroyControlStation(control_station)
     if table_size(surface.power_sources) > 0 then return end
 
     for _, engine in pairs(surface.engines) do
-        This.Locomotive:deplete(engine)
+        This.Locomotive.deplete(engine)
     end
 end
 

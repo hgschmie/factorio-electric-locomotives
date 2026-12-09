@@ -101,6 +101,7 @@ for idx = 1, 5 do
     Constants.research_technology[#Constants.research_technology + 1] = Constants.technology_acceleration_prefix .. idx
 end
 
+---@type table<string, string[]>
 local cache = {}
 
 ---@class elok.MakeNamesArgs
@@ -118,6 +119,7 @@ local function make_names(args)
     return function()
         if cache[args.name] then return cache[args.name] end
 
+        ---@type string[]
         local names = util.copy(data.base)
 
         if args.enable_advanced() then
@@ -129,42 +131,37 @@ local function make_names(args)
     end
 end
 
----@diagnostic disable-next-line: unnecessary-if
+---@cast script LuaBootstrap?
 if script then
     -- methods are only available at runtime as the values are
     -- controlled by enabled technologies etc.
 
     Constants.getLocomotiveNames = make_names {
         name = 'locomotive',
-        ---@diagnostic disable-next-line: return-type-mismatch
-        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_train) end,
+        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_train) --[[@as boolean]] end,
     }
 
     Constants.getControlStationNames = make_names {
         name = 'control_station',
-        ---@diagnostic disable-next-line: return-type-mismatch
-        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_train) end,
+        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_train) --[[@as boolean]]  end,
     }
 
     Constants.getCargoWagonNames = make_names {
         name = 'cargo_wagon',
-        ---@diagnostic disable-next-line: return-type-mismatch
-        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_cargo) end,
+        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_cargo) --[[@as boolean]]  end,
     }
 
     Constants.getFluidWagonNames = make_names {
         name = 'fluid_wagon',
-        ---@diagnostic disable-next-line: return-type-mismatch
-        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_fluid) end,
+        enable_advanced = function() return Framework.settings:startup_setting(Constants.settings_names.enable_fluid) --[[@as boolean]]  end,
     }
 
     Constants.getTechnologyNames = make_names {
         name = 'technology',
         enable_advanced = function()
-            ---@diagnostic disable-next-line: return-type-mismatch
-            return Framework.settings:startup_setting(Constants.settings_names.enable_train)
-                or Framework.settings:startup_setting(Constants.settings_names.enable_cargo)
-                or Framework.settings:startup_setting(Constants.settings_names.enable_fluid)
+            return Framework.settings:startup_setting(Constants.settings_names.enable_train) --[[@as boolean]]
+                or Framework.settings:startup_setting(Constants.settings_names.enable_cargo) --[[@as boolean]]
+                or Framework.settings:startup_setting(Constants.settings_names.enable_fluid) --[[@as boolean]]
         end,
     }
 end

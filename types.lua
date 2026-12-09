@@ -24,9 +24,17 @@
 ---@field total_control_station_count integer
 ---@field surfaces table<integer, elok.Surface>
 
----@class elok.ModData
----@field data table<string, elok.Names>
-
 ---@class elok.Names
 ---@field base string[]
 ---@field advanced string[]
+
+---@class elok.PrototypeData
+---@field locomotive elok.Names
+---@field control_station elok.Names
+---@field cargo_wagon elok.Names
+---@field fluid_wagon elok.Names
+---@field technology elok.Names
+
+---@class elok.ModData : data.ModData
+---@field data elok.PrototypeData
+

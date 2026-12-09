@@ -53,7 +53,7 @@ end
 ------------------------------------------------------------------------
 
 --- Setup the global data structures
-function This:init()
+function This.init()
     assert(script)
 
     ---@diagnostic disable-next-line: unnecessary-if
@@ -72,7 +72,7 @@ end
 ------------------------------------------------------------------------
 
 ---@return elok.Storage
-function This:storage()
+function This.storage()
     ---@diagnostic disable-next-line: missing-return-value
     return assert(storage.elok_data)
 end

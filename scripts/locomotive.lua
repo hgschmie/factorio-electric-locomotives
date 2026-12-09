@@ -13,7 +13,7 @@ assert(script)
 ---@class elok.LocomotiveControl
 ---@field show_icons boolean
 local Locomotive = {
-    show_icons = Framework.settings:startup_setting(const.settings_names.show_icons),
+    show_icons = Framework.settings:startup_setting(const.settings_names.show_icons) --[[@as boolean ]],
 }
 
 ---@param engine elok.Engine
@@ -26,8 +26,8 @@ local function render_sprite(engine, x, y, sprite)
         surface = engine.entity.surface,
         target = {
             entity = engine.entity,
-            offset = util.by_pixel(x, y),
-        } --[[@as ScriptRenderTargetTable]],
+            offset = util.by_pixel(x, y) --[[@as Vector]],
+        },
         x_scale = 0.75,
         y_scale = 0.75,
         only_in_alt_mode = not Locomotive.show_icons,
@@ -37,8 +37,8 @@ local function render_sprite(engine, x, y, sprite)
         sprite = sprite,
         target = {
             entity = engine.entity,
-            offset = util.by_pixel(x, y),
-        } --[[@as ScriptRenderTargetTable]],
+            offset = util.by_pixel(x, y) --[[@as Vector]],
+        },
         surface = engine.entity.surface,
         x_scale = 0.80,
         y_scale = 0.80,
@@ -57,7 +57,7 @@ function Locomotive:createLocomotive(entity)
         engine = {
             entity = entity,
             sprites = {},
-            tier = assert(tonumber(entity.name:sub(entity.name:find('%d')))),
+            tier = assert(tonumber(entity.name:match'%d+')) --[[@as integer]],
         }
 
         surface.engines[entity.unit_number] = engine
@@ -72,7 +72,7 @@ end
 
 ---@param surface_index integer
 ---@param entity_number uint64?
-function Locomotive:destroyLocomotive(surface_index, entity_number)
+function Locomotive.destroyLocomotive(surface_index, entity_number)
     local surface, storage = This:locateSurface(surface_index)
 
     if not (entity_number and surface.engines[entity_number]) then return end
@@ -88,7 +88,7 @@ end
 ---@param force_index integer
 ---@param technology_prefix string
 ---@return integer
-function Locomotive:determineTier(force_index, technology_prefix)
+function Locomotive.determineTier(force_index, technology_prefix)
 
     local force = assert(game.forces[force_index])
     for idx = 5, 1, -1 do
@@ -107,8 +107,8 @@ function Locomotive:refuel(engine)
     local burner = assert(engine.entity.burner)
     if burner.currently_burning then remaining_fuel = burner.remaining_burning_fuel end
 
-    engine.speed_tier = self:determineTier(engine.entity.force_index, const.technology_speed_prefix)
-    engine.acceleration_tier = self:determineTier(engine.entity.force_index, const.technology_acceleration_prefix)
+    engine.speed_tier = self.determineTier(engine.entity.force_index, const.technology_speed_prefix)
+    engine.acceleration_tier = self.determineTier(engine.entity.force_index, const.technology_acceleration_prefix)
 
     -- assign the right fuel
     burner.currently_burning = assert(prototypes.item[const:fuel_name(engine)])
@@ -122,7 +122,7 @@ function Locomotive:refuel(engine)
 end
 
 ---@param engine elok.Engine
-function Locomotive:deplete(engine)
+function Locomotive.deplete(engine)
     if not (engine and engine.entity and engine.entity.valid) then return end
     local burner = assert(engine.entity.burner)
 
@@ -145,7 +145,7 @@ local function ticker_unit_of_work(context, values)
     ---@type elok.Engine
     local engine = values.engine
     if not (engine and engine.entity and engine.entity.valid) then
-        This.Locomotive:destroyLocomotive(context.surface_index, context.engine)
+        This.Locomotive.destroyLocomotive(context.surface_index, context.engine)
         return
     end
 
@@ -180,10 +180,10 @@ end
 
 local tick_interval = Framework.settings:startup_setting(const.settings_names.tick_interval) or 2
 
-function Locomotive:tick()
+function Locomotive.tick()
     local ticker_info = Ticker.getTicker(const.locomotive_ticker_name)
 
-    local elok_storage = This:storage()
+    local elok_storage = This.storage()
     if elok_storage.total_engine_count == 0 then return end
 
     local entities_per_tick = math.max(1, math.ceil(elok_storage.total_engine_count / tick_interval)) -- at least one

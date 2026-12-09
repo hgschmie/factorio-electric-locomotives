@@ -8,7 +8,7 @@ require('stdlib.utils.string')
 
 return {
     data_updates = function()
-        if not settings.startup['bobmods-vehicleequipment-enablevehiclegrids'].value then return end
+        if not assert(settings.startup['bobmods-vehicleequipment-enablevehiclegrids']).value then return end
 
         for idx = 1, 3 do
             local postfix = (idx > 1) and ('-' .. idx) or ''

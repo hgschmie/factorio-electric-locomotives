@@ -14,11 +14,10 @@ return {
         -- continously refueled by the control stations. The actual
         -- entities are added by the MultipleUnitTrainControl mod.
 
+        ---@type elok.ModData
         local mod_data = assert(data.raw['mod-data'][const.name])
-        ---@diagnostic disable-next-line: cast-type-mismatch
-        ---@cast mod_data elok.ModData
 
-        local loco_data = assert(mod_data.data.locomotive)
+        local loco_data = mod_data.data.locomotive
 
         for type_name, types in pairs(loco_data) do
             local mu_names = {}

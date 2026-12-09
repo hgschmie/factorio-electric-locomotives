@@ -15,8 +15,8 @@ local Console = {}
 ---@param data CustomCommandData
 ---@param force LuaForce
 local function print_research(data, force)
-    local speed_tier = This.Locomotive:determineTier(force.index, const.technology_speed_prefix)
-    local acceleration_tier = This.Locomotive:determineTier(force.index, const.technology_acceleration_prefix)
+    local speed_tier = This.Locomotive.determineTier(force.index, const.technology_speed_prefix)
+    local acceleration_tier = This.Locomotive.determineTier(force.index, const.technology_acceleration_prefix)
 
     Framework.logger.console(function()
         return { const:locale('command_show_levels_speed'), speed_tier, ('%.2f'):format(const.speed_progression[speed_tier]) }

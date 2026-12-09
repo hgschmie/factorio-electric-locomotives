@@ -4,6 +4,7 @@
 
 local const = require('lib.constants')
 
+---@type data.TechnologyPrototype[]
 local electric_railway = {
     -- Tier 1
     {
@@ -86,6 +87,7 @@ local electric_railway = {
     },
 }
 
+---@type data.TechnologyPrototype[]
 local speed_tiers = {
     -- Tier 1
     {
@@ -208,6 +210,7 @@ local speed_tiers = {
     },
 }
 
+---@type data.TechnologyPrototype[]
 local acceleration_tiers = {
     -- Tier 1
     {
@@ -332,6 +335,7 @@ local acceleration_tiers = {
 
 local Technology = {}
 
+---@type elok.ModData
 local mod_data = assert(data.raw['mod-data'][const.name])
 
 function Technology.defaultTechnology(mk_engines)
@@ -379,7 +383,7 @@ function Technology.unlockAdvancedTiers(mk_engines, mk_cargo, mk_fluid)
         assert(electric_railway[idx])
         electric_railway[idx].enabled = true
 
-        local effects = electric_railway[idx].effects
+        local effects = assert(electric_railway[idx].effects)
 
         if mk_engines then
             effects[#effects + 1] = {
@@ -406,13 +410,15 @@ function Technology.unlockAdvancedTiers(mk_engines, mk_cargo, mk_fluid)
             }
         end
 
-        names[#names + 1] = electric_railway[idx].name
+        names[#names + 1] = assert(electric_railway[idx]).name
     end
 
     if mk_engines then
         for idx = 2, 5 do
             assert(speed_tiers[idx])
+            assert(speed_tiers[idx].prerequisites)
             assert(acceleration_tiers[idx])
+            assert(acceleration_tiers[idx].prerequisites)
 
             if idx < 4 then
                 speed_tiers[idx].prerequisites[#speed_tiers[idx].prerequisites + 1] = const.technology_prefix .. idx

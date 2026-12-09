@@ -12,11 +12,11 @@ local collision_mask_util = require('collision-mask-util')
 
 local const = require('lib.constants')
 
-local cargo_wagon = data.raw['cargo-wagon']['cargo-wagon']
-local fluid_wagon = data.raw['fluid-wagon']['fluid-wagon']
+local cargo_wagon = assert(data.raw['cargo-wagon']['cargo-wagon'])
+local fluid_wagon = assert(data.raw['fluid-wagon']['fluid-wagon'])
 
-local locomotive = data.raw['locomotive']['locomotive']
-local MAX_POWER = locomotive.max_power:sub(locomotive.max_power:find('%d+'))
+local locomotive = assert(data.raw['locomotive']['locomotive'])
+local MAX_POWER = assert(tonumber(locomotive.max_power:match('%d+')))
 
 -- how many locos should a control station support at full load
 local LOCOS_PER_TIER = assert(Framework.settings:startup_setting(const.settings_names.engines_per_control_station))
@@ -25,6 +25,7 @@ local LOCOS_PER_TIER = assert(Framework.settings:startup_setting(const.settings_
 -- at full acceleration, a base loco pulls 600kW, which is 10kJ/tick
 loco_consumption_per_tick = MAX_POWER / 60 -- global to use in items
 
+---@type elok.ModData
 local mod_data = assert(data.raw['mod-data'][const.name])
 
 local Entity = {}
