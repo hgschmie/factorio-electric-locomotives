@@ -54,5 +54,4 @@ technology.unlockAdvancedTiers(mk_engines, mk_cargo, mk_fluid)
 
 ------------------------------------------------------------------------
 
----@diagnostic disable-next-line: undefined-field
 Framework.post_data_stage()

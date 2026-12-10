@@ -53,7 +53,6 @@ function Locomotive:createLocomotive(entity)
     local engine = surface.engines[entity.unit_number]
 
     if not engine then
-        ---@type elok.Engine
         engine = {
             entity = entity,
             sprites = {},

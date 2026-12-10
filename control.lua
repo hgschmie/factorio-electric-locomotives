@@ -193,5 +193,4 @@ Event.on_load(on_load)
 
 ------------------------------------------------------------------------
 
----@diagnostic disable-next-line: undefined-field
 Framework.post_runtime_stage()

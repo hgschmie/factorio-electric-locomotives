@@ -56,7 +56,6 @@ end
 function This.init()
     assert(script)
 
-    ---@diagnostic disable-next-line: unnecessary-if
     if storage.elok_data then return end
 
     ---@type elok.Storage
@@ -73,7 +72,6 @@ end
 
 ---@return elok.Storage
 function This.storage()
-    ---@diagnostic disable-next-line: missing-return-value
     return assert(storage.elok_data)
 end
 
