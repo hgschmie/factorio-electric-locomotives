@@ -30,8 +30,9 @@ local mod_data = assert(data.raw['mod-data'][const.name])
 
 local Entity = {}
 
+---@generic T
 ---@param factor number
----@return fun(value: number?): number?
+---@return fun(value: T): T
 local function mult_factor(factor)
     return function(value)
         if not value then return nil end
