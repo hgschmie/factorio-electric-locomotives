@@ -37,7 +37,7 @@
 -- storage
 ----------------------------------------------------------------------------------------------------
 
----@class FactorioStorage
+---@class (partial) FactorioStorage
 ---@field elok_data elok.Storage?
 storage = {}
 
