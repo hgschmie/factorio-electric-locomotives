@@ -1,3 +1,5 @@
+releases
 .vscode
-.claude
-.luarc.json
+.agents
+.tests
+AGENTS.md
