@@ -50,7 +50,7 @@ local function div_factor(factor)
 end
 
 ---@param index integer
----@param tier string
+---@param tier "base"|"advanced"
 ---@return data.LocomotivePrototype
 local function make_engine(index, tier)
     local factor = assert(const.tier_multipliers[index])
@@ -140,7 +140,7 @@ end
 -- to refill 200kJ in one tick, it must be able to pull 12000kW
 
 ---@param index integer
----@param tier string
+---@param tier "base"|"advanced"
 ---@return data.ElectricEnergyInterfacePrototype
 local function make_control_station(index, tier)
     local factor = assert(const.tier_multipliers[index])
@@ -239,7 +239,7 @@ local function make_control_station(index, tier)
 end
 
 ---@param index integer
----@param tier string
+---@param tier "base"|"advanced"
 ---@return data.CargoWagonPrototype
 local function make_cargo_wagon(index, tier)
     local factor = assert(const.tier_multipliers[index])
@@ -250,7 +250,6 @@ local function make_cargo_wagon(index, tier)
 
     local names = mod_data.data.cargo_wagon[tier]
     names[#names + 1] = name
-
 
     return meld(util.copy(cargo_wagon), {
         -- Prototype Base
@@ -289,7 +288,7 @@ local function make_cargo_wagon(index, tier)
 end
 
 ---@param index integer
----@param tier string
+---@param tier "base"|"advanced"
 ---@return data.FluidWagonPrototype
 local function make_fluid_wagon(index, tier)
     local factor = assert(const.tier_multipliers[index])

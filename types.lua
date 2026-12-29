@@ -1,7 +1,7 @@
 ---@meta
 ----------------------------------------------------------------------------------------------------
 -- class definitions
-----------------------------------------------------------------------------------------------------
+--- -------------------------------------------------------------------------------------------------
 
 ---@class elok.TierConfig
 ---@field tier integer
@@ -19,11 +19,6 @@
 ---@field engines table<uint64, elok.Engine>
 ---@field power_sources table<uint64, LuaEntity>
 
----@class elok.Storage
----@field total_engine_count integer
----@field total_control_station_count integer
----@field surfaces table<integer, elok.Surface>
-
 ---@class elok.Names
 ---@field base string[]
 ---@field advanced string[]
@@ -35,6 +30,18 @@
 ---@field fluid_wagon elok.Names
 ---@field technology elok.Names
 
----@class elok.ModData : data.ModData
+---@class elok.ModData: data.ModData
 ---@field data elok.PrototypeData
 
+----------------------------------------------------------------------------------------------------
+-- storage
+----------------------------------------------------------------------------------------------------
+
+---@class FactorioStorage
+---@field elok_data elok.Storage?
+storage = {}
+
+---@class elok.Storage
+---@field total_engine_count integer
+---@field total_control_station_count integer
+---@field surfaces table<integer, elok.Surface>

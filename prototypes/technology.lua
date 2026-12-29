@@ -410,7 +410,7 @@ function Technology.unlockAdvancedTiers(mk_engines, mk_cargo, mk_fluid)
             }
         end
 
-        names[#names + 1] = assert(electric_railway[idx]).name
+        names[#names + 1] = electric_railway[idx].name
     end
 
     if mk_engines then

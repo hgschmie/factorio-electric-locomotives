@@ -8,6 +8,7 @@ local Ticker = require('framework.ticker')
 
 local const = require('lib.constants')
 
+---@cast script +?
 assert(script)
 
 ---@class elok.LocomotiveControl
@@ -138,9 +139,15 @@ local function compute_required_power(burner)
     return burner.currently_burning.name.fuel_value and (burner.currently_burning.name.fuel_value - burner.remaining_burning_fuel) or 0
 end
 
+---@class elok.TickerContext : ff2.ticker.TickerContext
+---@field power_sources table<uint64, LuaEntity>
+---@field power_idx uint64?
+
 ---@param context ff2.ticker.TickerContext
 ---@param values ff2.ticker.TickerContext
 local function ticker_unit_of_work(context, values)
+    ---@cast context elok.TickerContext
+
     ---@type elok.Engine
     local engine = values.engine
     if not (engine and engine.entity and engine.entity.valid) then
@@ -187,6 +194,7 @@ function Locomotive.tick()
 
     local entities_per_tick = math.max(1, math.ceil(elok_storage.total_engine_count / tick_interval)) -- at least one
 
+    ---@type elok.TickerContext
     local context = ticker_info[const.locomotive_ticker_context_field] or {}
 
     local iterator = Ticker.createWorkIterator {

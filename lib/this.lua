@@ -54,11 +54,11 @@ end
 
 --- Setup the global data structures
 function This.init()
+    ---@cast script +?
     assert(script)
 
     if storage.elok_data then return end
 
-    ---@type elok.Storage
     storage.elok_data = {
         total_engine_count = 0,
         total_control_station_count = 0,

@@ -2,6 +2,7 @@
 -- Control Station related code
 ------------------------------------------------------------------------
 
+---@cast script +?
 assert(script)
 
 ---@class elok.ControlStation
