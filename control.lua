@@ -50,6 +50,9 @@ local function resync_state()
     -- resync the state of the world
     local elok_storage = This.storage()
 
+    -- Clear locomotive icons, including duplicates left by earlier resyncs.
+    rendering.clear(const.name)
+
     -- fully reset state
     elok_storage.surfaces = {}
     elok_storage.total_engine_count = 0

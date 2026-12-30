@@ -8,6 +8,7 @@ Date: ????
       and another still has power.
     - Stop tracking destroyed locomotives and control stations. This prevents newly placed
       locomotives from receiving an initial charge after the last station is destroyed.
+    - Fix duplicate locomotive icons after mod updates or configuration changes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-10-21
