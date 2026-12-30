@@ -4,6 +4,8 @@ Date: ????
   Bugfixes:
     - Fix incorrect power consumption and startup errors when other mods specify the vanilla
       locomotive's power using decimal values or units other than kW.
+    - Fix locomotives failing to charge when one control station is empty or destroyed
+      and another still has power.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-10-21
