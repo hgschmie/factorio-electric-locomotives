@@ -6,6 +6,8 @@ Date: ????
       locomotive's power using decimal values or units other than kW.
     - Fix locomotives failing to charge when one control station is empty or destroyed
       and another still has power.
+    - Stop tracking destroyed locomotives and control stations. This prevents newly placed
+      locomotives from receiving an initial charge after the last station is destroyed.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-10-21
