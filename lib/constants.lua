@@ -119,7 +119,6 @@ local function make_names(args)
     return function()
         if cache[args.name] then return cache[args.name] end
 
-        ---@type string[]
         local names = util.copy(data.base)
 
         if args.enable_advanced() then

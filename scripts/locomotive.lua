@@ -140,6 +140,8 @@ local function compute_required_power(burner)
 end
 
 ---@class elok.TickerContext : ff2.ticker.TickerContext
+---@field surface_index integer
+---@field engine uint64
 ---@field power_sources table<uint64, LuaEntity>
 ---@field power_idx uint64?
 

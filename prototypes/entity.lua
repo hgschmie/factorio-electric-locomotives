@@ -30,9 +30,8 @@ local mod_data = assert(data.raw['mod-data'][const.name])
 
 local Entity = {}
 
----@generic T
 ---@param factor number
----@return fun(value: T): T
+---@return fun(value: number?): number?
 local function mult_factor(factor)
     return function(value)
         if not value then return nil end
@@ -282,7 +281,7 @@ local function make_cargo_wagon(index, tier)
         air_resistance = factor_div(cargo_wagon.air_resistance),
 
         -- CargoWagonPrototype
-        inventory_size = factor_mult(cargo_wagon.inventory_size),
+        inventory_size = factor_mult(cargo_wagon.inventory_size) --[[@as ItemStackIndex]],
         quality_affects_inventory_size = true,
     })
 end
