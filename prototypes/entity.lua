@@ -16,7 +16,7 @@ local cargo_wagon = assert(data.raw['cargo-wagon']['cargo-wagon'])
 local fluid_wagon = assert(data.raw['fluid-wagon']['fluid-wagon'])
 
 local locomotive = assert(data.raw['locomotive']['locomotive'])
-local MAX_POWER = assert(tonumber(locomotive.max_power:match('%d+')))
+local MAX_POWER = util.parse_energy(locomotive.max_power) * 60 / 1000 -- J/tick to kW
 
 -- how many locos should a control station support at full load
 local LOCOS_PER_TIER = assert(Framework.settings:startup_setting(const.settings_names.engines_per_control_station))

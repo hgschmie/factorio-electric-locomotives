@@ -1,7 +1,9 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.6
 Date: ????
-  Changes:
+  Bugfixes:
+    - Fix incorrect power consumption and startup errors when other mods specify the vanilla
+      locomotive's power using decimal values or units other than kW.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-10-21
